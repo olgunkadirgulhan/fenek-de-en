@@ -419,7 +419,8 @@ def main():
         raise SystemExit('yeni bulmaca/başlık bulunamadı')
     stamp = datetime.now(timezone.utc).strftime('%Y-%m-%d_%H%M%S')
     log(f'[emoji] {tid} → {title}')
-    mp4 = render(p, OUT / f'short_{stamp}.mp4')
+    from studio3d import show
+    out = OUT / f'short_{stamp}.mp4'; mp4 = show.render(p, out, emoji_img, len(rows)) or render(p, out)
     if DRY:
         log(f'  [dry-run] {mp4}\n{desc}'); return
     import upload

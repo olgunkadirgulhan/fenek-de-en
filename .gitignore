@@ -7,3 +7,4 @@ secrets*.env
 graphify-out/
 social/
 out/
+node_modules/
